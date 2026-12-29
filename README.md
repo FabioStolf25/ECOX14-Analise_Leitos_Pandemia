@@ -100,16 +100,15 @@ Cinco variáveis de doses acumuladas até dezembro de 2021 (1ª, 2ª, única, re
 ![Davies–Bouldin](imagens/davies_bouldin.png)
 ![Clusters](imagens/kmeans_clusters.png)
 
-As UFs são agrupadas sobre o PCA das mesmas variáveis, aqui sem padronização. Com k = 4:
+As UFs são agrupadas sobre o PCA das mesmas variáveis, aqui sem padronização. Com k = 3:
 
 | Cluster | UFs |
 |---|---|
 | 1 | SP |
-| 3 | MG, RJ |
-| 2 | BA, CE, GO, PA, PE, PR, RS, SC |
-| 0 | AC, AL, AM, AP, DF, ES, MA, MS, MT, PB, PI, RN, RO, RR, SE, TO |
+| 2 | BA, CE, MG, PE, PR, RJ, RS |
+| 0 | AC, AL, AM, AP, DF, ES, GO, MA, MS, MT, PA, PB, PI, RN, RO, RR, SC, SE, TO |
 
-Os grupos seguem o volume absoluto de doses. No índice Davies–Bouldin, em que **menor é melhor**, o melhor resultado é k = 2 (0,10), que apenas separa São Paulo das demais UFs. O valor de k = 4 (0,37) está entre os piores do intervalo testado. A escolha de quatro grupos favorece a interpretação, não o índice.
+Os grupos seguem o volume absoluto de doses: São Paulo isolado, um grupo de volume intermediário e um de volume menor. No índice Davies–Bouldin, em que **menor é melhor**, o melhor resultado é k = 2 (0,10), que apenas separa São Paulo das demais UFs. O valor de k = 3 (0,37) é o pior do intervalo testado, quase igual ao de k = 4 e k = 5. A escolha de três grupos favorece a interpretação, não o índice.
 
 ### SVM
 
