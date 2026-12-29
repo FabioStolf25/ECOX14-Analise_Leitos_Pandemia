@@ -1,0 +1,16 @@
+# Bases de ocupação de leitos: passam do limite de 100 MB por arquivo do GitHub
+# (ver data/README.md para baixar)
+data/leitos/*.csv
+
+# Python / Jupyter
+venv/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.mypy_cache/
+
+# Editor / sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
