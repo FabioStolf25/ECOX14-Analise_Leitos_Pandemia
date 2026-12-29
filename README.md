@@ -62,11 +62,15 @@ Conta os registros enviados pelos estabelecimentos de saúde em cada mês. O vol
 
 O histograma mostra que a maioria dos registros informa poucos leitos ocupados, com uma cauda longa de estabelecimentos maiores. Na soma das ocupações, casos suspeitos em leito clínico são 45,7%, confirmados em leito clínico 24,0%, confirmados em UTI 18,6% e suspeitos em UTI 11,8%.
 
-### Óbitos hospitalares por estado
+### Óbitos hospitalares e doses por estado (2021)
 
-![Óbitos por estado](imagens/mortes_por_estado.png)
+![Doses e óbitos por UF](imagens/doses_e_obitos_por_uf.png)
 
-O número de óbitos informado por cada estabelecimento é tratado como acumulado. Por isso, a análise usa o registro de maior valor de cada CNES e soma óbitos confirmados e suspeitos por estado. Goiás (8.992), São Paulo (6.176) e Santa Catarina (3.959) têm os maiores totais. Esses valores estão superestimados: veja as [limitações](#limitações).
+O número de óbitos informado por cada estabelecimento é tratado como acumulado. Por isso, a análise usa o registro de maior valor de cada CNES e soma óbitos confirmados e suspeitos por estado. O total de 2021 é de 19.477 óbitos, com Goiás (6.429), São Paulo (2.954), Rio Grande do Sul (1.754) e Santa Catarina (1.739) à frente.
+
+Em geral, os estados com mais doses também têm mais óbitos, porque os dois números crescem com a população. O gráfico não permite concluir que estados com menos vacinação tiveram mais mortes: para isso seria preciso comparar valores por habitante.
+
+O notebook 03 faz o mesmo cálculo para 2020 e 2021 juntos, mas ainda precisa ser executado (veja as [limitações](#limitações)).
 
 ### Internações e vacinação em 2021
 
@@ -86,10 +90,10 @@ Total acumulado até dezembro de 2021. São Paulo, Minas Gerais e Rio de Janeiro
 
 ![PCA](imagens/pca_vacinacao.png)
 
-Cinco variáveis de doses (1ª, 2ª, única, reforço e adicional), padronizadas, são reduzidas a dois componentes que explicam 99,4% da variância:
+Cinco variáveis de doses acumuladas até dezembro de 2021 (1ª, 2ª, única, reforço e adicional), padronizadas, são reduzidas a dois componentes que explicam 99,3% da variância:
 
-- **PC1 (92,81%)** tem pesos parecidos em todas as variáveis e representa o volume de vacinação. São Paulo aparece isolado.
-- **PC2 (6,63%)** é dominado pela dose adicional.
+- **PC1 (95,99%)** tem pesos parecidos em todas as variáveis e representa o volume de vacinação. São Paulo aparece isolado.
+- **PC2 (3,35%)** é dominado pela dose adicional.
 
 ### K-Means
 
@@ -102,10 +106,10 @@ As UFs são agrupadas sobre o PCA das mesmas variáveis, aqui sem padronização
 |---|---|
 | 1 | SP |
 | 3 | MG, RJ |
-| 0 | BA, CE, GO, PA, PE, PR, RS, SC |
-| 2 | AC, AL, AM, AP, DF, ES, MA, MS, MT, PB, PI, RN, RO, RR, SE, TO |
+| 2 | BA, CE, GO, PA, PE, PR, RS, SC |
+| 0 | AC, AL, AM, AP, DF, ES, MA, MS, MT, PB, PI, RN, RO, RR, SE, TO |
 
-Os grupos seguem o volume absoluto de doses. No índice Davies–Bouldin, em que **menor é melhor**, o melhor resultado é k = 2 (0,09), e k = 4 tem o pior valor do intervalo testado (0,37). A escolha de quatro grupos favorece a interpretação, não o índice.
+Os grupos seguem o volume absoluto de doses. No índice Davies–Bouldin, em que **menor é melhor**, o melhor resultado é k = 2 (0,10), que apenas separa São Paulo das demais UFs. O valor de k = 4 (0,37) está entre os piores do intervalo testado. A escolha de quatro grupos favorece a interpretação, não o índice.
 
 ### SVM
 
@@ -123,13 +127,15 @@ Um SVM linear tenta prever a região do país a partir das doses acumuladas até
 - Os valores são absolutos, sem ajuste pela população.
 - Com apenas 27 UFs, e 9 no teste do SVM, os resultados dos modelos são frágeis.
 
-**Problemas conhecidos nos notebooks**
+**Execução pendente**
 
-- **03 e 05, óbitos contados em dobro:** a coluna `cnes` é lida ora como número, ora como texto, e o mesmo estabelecimento pode ser contado duas vezes. Em 2021 o total é 26.985, contra 19.936 com o código padronizado.
-- **05, doses e mortes por UF:** o último gráfico do notebook desalinha os estados, porque a ordem das siglas difere da ordem dos nomes (AM recebe os óbitos do Amapá, por exemplo). Ele não deve ser usado para conclusões e por isso não aparece aqui.
-- **04, 06 e 07, conversão de números:** o ponto de milhar é lido como decimal em algumas colunas. O total de janeiro no notebook 04 aparece como 0 (o correto é 2.858.473), e a dose adicional entra no PCA e no K-Means com cerca de 1% do valor real, o que afeta principalmente o PC2.
-- **06 e 07, soma de acumulados:** os arquivos mensais já são cumulativos, então somar os 12 meses conta as mesmas doses várias vezes e dá mais peso às aplicadas no início do ano.
-- **01, coluna ausente:** o notebook usa a coluna `AnoMes`, mas a célula que a criava não foi salva. Para executá-lo, adicione antes do agrupamento: `df_20_21['AnoMes'] = df_20_21['dataNotificacao'].str[:7]`.
+- **03, óbitos de 2020 e 2021:** o cálculo foi corrigido, mas o notebook ainda não foi executado com a base de 2020. As saídas antigas foram removidas porque contavam óbitos em dobro.
+- **01, notificações por mês:** a criação da coluna `AnoMes`, que faltava, foi adicionada. As saídas são da execução original.
+
+**Tratamento dos dados**
+
+- **CNES:** o mesmo estabelecimento aparece na base com códigos diferentes (sem os zeros à esquerda, com `.0`, espaços ou o nome do hospital). Os notebooks 03 e 05 padronizam o código em 7 dígitos para não contar óbitos em dobro. Alguns códigos têm mais de 7 dígitos e não identificam um CNES válido, mas foram mantidos.
+- **Vacinas:** os arquivos mensais são acumulados. O PCA e o K-Means usam apenas dezembro, que já contém o total do ano.
 
 ## Licença
 
