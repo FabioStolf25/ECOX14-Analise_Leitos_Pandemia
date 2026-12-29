@@ -4,10 +4,9 @@
 
 Fonte: [Registro de Ocupação Hospitalar COVID-19](https://opendatasus.saude.gov.br/dataset/registro-de-ocupacao-hospitalar-covid-19) (OpenDataSUS).
 
-Os arquivos **não estão no repositório** porque passam do limite de 100 MB por arquivo do GitHub. Baixe os dois e salve nesta pasta com estes nomes:
+O projeto usa só a base de **2021**. O arquivo **não está no repositório** porque passa do limite de 100 MB por arquivo do GitHub. Baixe-o e salve com este nome:
 
 ```
-data/leitos/esus-vepi.LeitoOcupacao_2020.csv    # notebooks 01, 02 e 03
 data/leitos/esus-vepi.LeitoOcupacao_2021.csv    # notebooks 01 a 05
 ```
 

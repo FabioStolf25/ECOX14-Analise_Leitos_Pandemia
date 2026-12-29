@@ -1,4 +1,4 @@
-# Bases de ocupação de leitos: passam do limite de 100 MB por arquivo do GitHub
+# Base de ocupação de leitos: passa do limite de 100 MB por arquivo do GitHub
 # (ver data/README.md para baixar)
 data/leitos/*.csv
 
